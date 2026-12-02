@@ -9,13 +9,13 @@ import time
 import requests
 from bs4 import BeautifulSoup
 from pystyle import *
-import csv
 from ipwhois import IPWhois
 from telebot import types
 import csv
 import json
-from phonenumbers import geocoder, carrier, timezone, phonenumber
+from phonenumbers import geocoder, carrier, timezone
 from ctypes import wintypes
+import phonenumbers
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -27,7 +27,6 @@ import platform
 import aiofiles
 import fake_useragent
 import whois 
-import phonenumbers
 import colorama
 
 
@@ -38,9 +37,9 @@ def lookup_phone(phone):
         operator = carrier.name_for_number(parsed_number, "ru")
         time_zones = timezone.time_zones_for_number(parsed_number)
         
-        print(Colorate.Horizontal(Colors.blue_to_red, "\n Информация о номере:"))
-        print(Colorate.Horizontal(Colors.blue_to_red, f" Страна: {location}"))
-        print(Colorate.Horizontal(Colors.blue_to_red, f"  Оператор: {operator}"))
+        print(Colorate.Horizontal(Colors.blue_to_red, "\n number info"))
+        print(Colorate.Horizontal(Colors.blue_to_red, f" country: {location}"))
+        print(Colorate.Horizontal(Colors.blue_to_red, f" operator: {operator}"))
         
         filtered_zones = []
         if location == "Russia":
@@ -49,8 +48,6 @@ def lookup_phone(phone):
         else:
             filtered_zones = time_zones
             
-        print(Colorate.Horizontal(Colors.blue_to_cyan, f" Часовой пояс: {', '.join(filtered_zones)}"))
-
         try:
             response = requests.get(f"https://nominatim.openstreetmap.org/search?country={location}&format=json")
             if response.status_code == 200:
@@ -58,18 +55,18 @@ def lookup_phone(phone):
                 if data:
                     lat = data[0]['lat']
                     lon = data[0]['lon']
-                    print(Colorate.Horizontal(Colors.blue_to_red, f"└─▶ Примерные координаты: {lat}, {lon}"))
+                    print(Colorate.Horizontal(Colors.blue_to_red, f"coordinates {lat}, {lon}"))
         except:
             pass
         
-        print(Colorate.Horizontal(Colors.blue_to_red, "\n Возможные ссылки на соцсети:"))
-        print(Colorate.Horizontal(Colors.blue_to_red, f"  WhatsApp: https://wa.me/{phone.replace('+', '')}"))
+        print(Colorate.Horizontal(Colors.blue_to_red, "\n Possible links to social networks:"))
+        print(Colorate.Horizontal(Colors.blue_to_red, f" WhatsApp: https://wa.me/{phone.replace('+', '')}"))
         print(Colorate.Horizontal(Colors.blue_to_red, f" Telegram: https://t.me/+{phone.replace('+', '')}"))
         print(Colorate.Horizontal(Colors.blue_to_red, f" Viber: viber://chat?number={phone.replace('+', '')}"))
             
     except Exception as e:
-        print(Colorate.Horizontal(Colors.red_to_yellow, f"\n Ошибка поиска информации: {str(e)}"))
-        print(Colorate.Horizontal(Colors.red_to_yellow, " Проверьте формат номера телефона"))
+        print(Colorate.Horizontal(Colors.red_to_yellow, f"\n Error searching for information: {str(e)}"))
+        print(Colorate.Horizontal(Colors.red_to_yellow, " Please check the phone number format"))
 
 
 def clear_console():
@@ -116,19 +113,17 @@ def show_banner():
 
     ╔═══════════════════════════════════════════════════════════════════════╗
     ║#######################################################################║
-    ║#                                                                     #║
-    ║#           (1):ддос                      (2):поиск по бд             #║
-    ║#                                                                     #║
-    ║#        (3):флуд кодами                 (4):поиск по сайту           #║
-    ║#                                                                     #║
-    ║#        (5):инфа номера                    (6):сносер                #║
-    ║#                                                                     #║
-    ║#           (7):утечки                     (8):троллинг               #║
-    ║#                                                                     #║   
-    ║#                       (9):спам на почту                             #║
-    ║#                                                                     #║
-    ║#                           (99):выход                                #║
-    ║#                                                                     #║
+    ║                                                                       ║
+    ║           [1]:DoS                      [2]:DB search                  ║
+    ║                                                                       ║
+    ║        [3]:codes flood                 [4]:domain search              ║
+    ║                                                                       ║
+    ║        [5]:info                        [6]:snoser                     ║
+    ║                                                                       ║
+    ║           [7]: leaks                   [8]:spam on email              ║
+    ║                                                                       ║
+    ║                           [99]:exit                                   ║
+    ║                                                                       ║
     ╚═══════════════════════════════════════════════════════════════════════╝
     """
     print(Colorate.Vertical(Colors.blue_to_red, banner))
@@ -138,7 +133,7 @@ def main_menu():
         clear_console()
         show_banner()
 
-        choice = input(Colorate.Horizontal(Colors.red_to_blue, "\nВыбирай: "))
+        choice = input(Colorate.Horizontal(Colors.red_to_blue, "\nchoose: "))
 
         if choice == "1":
             subprocess.run(['python','1.py'])
@@ -155,40 +150,20 @@ def main_menu():
         elif choice == "5":
             print(Colorate.Horizontal(Colors.blue_to_red, """
 ╭────────────────────────╮
-(    ПОИСК ПО НОМЕРУ     )
+(    PHONE LOOKUP        )
 ╰────────────────────────╯"""))
             
-            phone = input(Colorate.Horizontal(Colors.blue_to_green, "\n[#] Введите номер телефона (например +79991234567): "))
+            phone = input(Colorate.Horizontal(Colors.blue_to_green, "\n[#] Enter phone number:"))
             lookup_phone(phone)
-            input(Colorate.Horizontal(Colors.blue_to_green, "\n[#] тап энтер чтоб продолжить"))
+            input(Colorate.Horizontal(Colors.blue_to_green, "\n[#] Press enter to continue"))
 
         elif choice == "6":
             subprocess.run(['python','6.py'])
 
         elif choice == "7":
             subprocess.run(['python','7.py'])
-
-        elif choice == "8":
-            choice = input("выбери 1.2")       
-            if choice == "1":
-                print("АЛО БЛЯТЬ ПАРОДИЯ НА ЧЕЛОВЕКА ТВОЕЙ МАТЕРИ Я В РОТ КОНЧАЛ А ПОТОМ ЕЙ БЛЯТЬ ЕБЛАНИК ПРОСТРЕЛИЛ ЗА ТО ЧТО ПРОРОНИЛА КАПЛЮ МОЕЙ ДРАГОЦЕННОЙ СПЕРМЫ БЛЯТЬ ЕЩЕ РАВЗ ТЫ СКАЖЕШЬ ХОТЬ СЛОВО ПРОТИВ МЕНГЯ БЛЯТЬ Я ПРОСТРЕЛЮ КОЛЕНИ ВСЕЙ ТВОЕЙ СЕМЬЕ ТЫ ПОНЯЛ МЕНЯ БЛЯТЬ УЕБИЩЕ НИЧТОЖНОЕК")
-                vs = input("энтер для выхода")
-                if vs == "99":
-                    main_menu()
-                else:
-                    main_menu()
-
-            elif choice == "2":
-                print("СУКА ЕБАНОЕ ХУЕСОСИЩЕ ЗАКТРОЙ ЕБЛЕТ ПИДОРАСНИНА КАК ТВОРЯ МАМКА ПОСЛЕ ТОГО КАК СДЕЛАЛА МНЕ МИНЕТ И ОН БЫЛ ХУЙНЯ ПОЭТОМУ ЕЙ Я ПРОСТРУЛИЛ ЕБЛЕТ НАХЙУ И РОТ ОНА НЕ ОТКРЫВАЛА ПОСЛЕ ЭТОГО ПОЭТОМУК ПОСЛЕДУЙ ПРИМЕРУ СВОЕЙ МАМААШИ И НЕ ЗАСТАВЛЯЙ МЕНЯ ДЕЛАТЬ ТЕБЕ ТАКЖЕ КААК И ТВОЕЙ МАМКЕ")
-                vsx = input(" энетер для выхода")
-                if vsx == "99":
-                    main_menu()
-                else:
-                    main_menu()
-            else:
-                main_menu()
         
-        elif choice == "9":
+        elif choice == "8":
             subprocess.run(['python','12.py'])
 
         elif choice == "99":
@@ -196,7 +171,7 @@ def main_menu():
             break
 
         else:
-            print(Colorate.Horizontal(Colors.red, "\nНеверный выбор"))
+            print(Colorate.Horizontal(Colors.red, "\nInvalid choice"))
             time.sleep(2)
 
 if __name__ == "__main__":

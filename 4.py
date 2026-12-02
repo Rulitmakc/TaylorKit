@@ -24,44 +24,33 @@ print(Colorate.Vertical(Colors.blue_to_red, """
 ╚═════╝░╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝░╚════╝░╚═╝░░╚═╝
                         
      ╔══════════════════════════════════════╗
+     ║######################################║
+     ║  [1]:domain search                   ║
      ║                                      ║
+     ║  [99]: exit                          ║
      ║                                      ║
-     ║       (1):поиск по домену            ║
-     ║                                      ║
-     ║      (2):поиск по айпи сайта         ║
-     ║                                      ║
-     ║            (99):выйти                ║
-     ║                                      ║
-     ║ перед использованием скачайте модуль ║
-     ║          python_whois                ║
+     ║  (install python_whois module)       ║     
+     ║######################################║
      ╚══════════════════════════════════════╝
 """))
 def main():
     while True:
-        choice = input (Colorate.Horizontal(Colors.blue_to_red, "выбирай: "))
+        choice = input (Colorate.Horizontal(Colors.blue_to_red, "choose: "))
         if choice == "1":
-            domen = input (Colorate.Horizontal(Colors.blue_to_red, "впиши домен (example.com): "))
+            domen = input (Colorate.Horizontal(Colors.blue_to_red, "entry domain (example.com): "))
             time.sleep(1)
-            print(Colorate.Horizontal(Colors.blue_to_green, "поиск.."))
-            time.sleep(2)
+            print(Colorate.Horizontal(Colors.blue_to_green, "searching.."))
+            time.sleep(1)
             domain_info = whois.whois(domen)
             print(domain_info)
 
-        elif choice == "2":
-            ip = input (Colorate.Horizontal(Colors.blue_to_red, "впиши айпи (192.168.0.1): "))
-            time.sleep(1)
-            print(Colorate.Horizontal(Colors.blue_to_green, "поиск.."))
-            time.sleep(2)
-            ipinfo = whois.whois(ip)
-            print(ipinfo)
-
         elif choice == "99":
-            print(Colors.red, "выход..")
+            print(Colors.red, "exit..")
             time.sleep(2)
             subprocess.run(['python','main.py'])
 
         else:
-            print(Colorate.Horizontal(Colors.red, "\nНеверный выбор !"))
+            print(Colorate.Horizontal(Colors.red, "\nInvalid choice !"))
             time.sleep(2)
 
 if __name__ == "__main__":

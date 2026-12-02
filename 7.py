@@ -1,15 +1,5 @@
 import os
-import sys
-import time
-import ctypes
-import socket
-import json
-import base64
-import random
-import webbrowser
-import threading
 import subprocess
-import re
 from datetime import datetime, timedelta
 from requests.exceptions import RequestException
 from bs4 import BeautifulSoup
@@ -42,11 +32,11 @@ main = """
 ╚═════╝░╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝░╚════╝░╚═╝░░╚═╝
                         
      ╔══════════════════════════════════════╗
+     ║######################################║
+     ║          [1] leaks search            ║
      ║                                      ║
-     ║          (1):поиск утечек            ║
-     ║                                      ║
-     ║            (99):выйти                ║
-     ║                                      ║
+     ║            [99] exit                 ║
+     ║######################################║
      ╚══════════════════════════════════════╝
 """
 print(Colorate.Vertical(Colors.blue_to_red, main))
@@ -55,7 +45,7 @@ print(Colorate.Vertical(Colors.blue_to_red, main))
 USERSBOX_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVhdGVkX2F0IjoxNzI1MTk2NzMwLCJhcHBfaWQiOjE3MjUxOTY3MzB9.qG_GQCdZqvUHSHd0yGpnPiUGKo-KRsgNnMo8ZDpRItg"
 
 def search_by_number():
-    phone = input(Colorate.Vertical(Colors.blue_to_red, "\nВведите Запрос: "))
+    phone = input(Colorate.Vertical(Colors.blue_to_red, "\nentry info: "))
     
     try:
         response = requests.get(f"https://api.proxynova.com/comb?query={phone[-11:]}&start=0&limit=100", allow_redirects=False)
@@ -74,7 +64,7 @@ def search_by_number():
             database = item['source']['database']
             collection = item['source']['collection']
             hits_count = item['hits']['count']
-            print(Colorate.Vertical(Colors.blue_to_red, (f"\nУтечки {database}, Collection: {collection}")))
+            print(Colorate.Vertical(Colors.blue_to_red, (f"\nleaks {database}, Collection: {collection}")))
     except requests.RequestException:
         print(Colorate.Vertical(Colors.blue_to_red, (f"Error")))
     
@@ -127,13 +117,13 @@ def search_by_number():
 
 def main():
     while True:
-        choice = input(Colorate.Vertical(Colors.blue_to_red, "выбирай"))
+        choice = input(Colorate.Vertical(Colors.blue_to_red, "choose: "))
         if choice == '1':
             search_by_number()
         elif choice == '99':
             subprocess.run(['python','main.py'])
         else:
-            print(Colorate.Vertical(Colors.blue_to_red, (f"Некорректный выбор")))
+            print(Colorate.Vertical(Colors.blue_to_red, (f"invalid choice")))
 
 if __name__ == "__main__":
     main()

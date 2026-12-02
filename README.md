@@ -9,7 +9,7 @@
 
 ***версия 4 , исправленны ошибки, удалена функция троллинга , оптимизирована часть кода , язык взаимодейсвия сменен на англиский , изменены шаблоны в сносере***
 
-`git clone https://Rulitmakc/Taylorkit/`
+`git clone https://githib.com/Rulitmakc/Taylorkit/`
 
 `cd /TaylorKit`
 
